@@ -1,0 +1,30 @@
+{
+  "title": "Rail pulse",
+  "words": "Late trains",
+  "what": ["Stop one station and watch India run late.", "It runs the country's real passenger timetable in the browser, 17,717 train runs, and lets you break it. Tap any late train to follow the delay back, handover by handover, to where it began."],
+  "pictures": [
+    { "src": "shots/howrah.jpg", "say": "Two hours at Howrah" },
+    { "src": "shots/chain.jpg", "say": "Who made this train late" },
+    { "src": "shots/lesson.jpg", "say": "Where to lay a second track" },
+    { "src": "shots/tipping.jpg", "say": "One notch below the tipping point" },
+    { "src": "shots/hunt.jpg", "say": "India's pressure points" },
+    { "src": "shots/days.jpg", "say": "A real foggy day beside the model" }
+  ],
+  "use": ["Tap Howrah, or any station, to stop it.", "Tap a red train to see who made it late.", "Open Learn and turn six signals green.", "Open Hunt and find the weakest station in five tries.", "Open Real days and compare the model with what happened."],
+  "built": ["Every train follows its timetable and loses time only when something is in its way.", "The engine is a queue of events in time order. It checks the train ahead, an oncoming train on a single track, the coaches a train is waiting for, a free platform and right of way. Two days of national traffic take about a second.", "Which lines are single track, how closely trains follow and which coaches become which train are not published. They were worked out from seven weeks of recorded running.", "With nothing stopped, every train finishes exactly on time. So all the red on the map comes from what you did."],
+  "stack": [
+    { "name": "JavaScript modules", "why": "the whole railway engine, with no libraries" },
+    { "name": "Web Worker", "why": "runs the trains without freezing the map" },
+    { "name": "Canvas 2D", "why": "draws thousands of moving trains at once" },
+    { "name": "Python and DuckDB", "why": "turned the raw running records into a 1.5 MB network file" },
+    { "name": "GitHub Pages", "why": "serves it as plain files" }
+  ],
+  "research": [
+    { "text": "Below a certain cushion, small delays grow forever; above it they die out. The last lesson lets you find that point and compare it with the exact answer.", "source": "Moran and others, Timeliness criticality in complex systems", "url": "https://arxiv.org/abs/2309.15070" },
+    { "text": "Delays on real networks spread from train to train where they share track, which is why each late train here has a traceable cause.", "source": "Monechi and others, Complex delay dynamics on railway networks, 2018", "url": "https://link.springer.com/article/10.1140/epjds/s13688-018-0160-x" },
+    { "text": "Tested on 1 to 20 December 2026, days it had never seen. Average miss 21.0 minutes, against 27.5 for assuming each train stays as late as it is and 40.1 for trusting the timetable.", "source": "Indian Railways delays, open dataset by pjay-in", "url": "https://huggingface.co/datasets/pjay-in/indian-railways-delays" },
+    { "text": "Station positions and the outline of India come from India's open data community.", "source": "DataMeet railways", "url": "https://github.com/datameet/railways" }
+  ],
+  "limits": ["Goods trains share these tracks and are missing from the open data.", "Real controllers cancel, divert and reorder trains. This model never does, so a big stop shows pressure, not a prediction.", "Track and coach links are worked out from records. Some will be wrong.", "Most of the forecast's gain comes from how fast late trains recover. Trains getting in each other's way add about 3%.", "Tested in Chrome at laptop and phone sizes. Not yet on Safari or a real phone."],
+  "know": ["A delay is caught, like a cold. One train gives it to the next.", "Below a certain cushion, small delays never die. Above it, they always do.", "On a single track, two well-placed second tracks can work as well as five."]
+}

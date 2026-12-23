@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rail pulse: stop a station, watch India run late</title>
+<meta name="description" content="Stop one station and watch the delay jump from train to train across India's real timetable. Play, learn the six ways a delay spreads, and check it against real days.">
+<meta property="og:title" content="Rail pulse">
+<meta property="og:description" content="Stop one station. Watch India run late.">
+<meta property="og:image" content="https://amogh-code.github.io/rail-pulse/shots/howrah.jpg">
+<meta name="theme-color" content="#dfe9e2">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</head>
+<body data-at="play">
+<nav aria-label="Rail pulse">
+  <a href="#play" data-touch>Play</a><a href="#lessons" data-touch>Learn</a><a href="#hunt" data-touch>Hunt</a><a href="#days" data-touch>Real days</a>
+</nav>
+
+<main id="stage" class="stage">
+  <canvas id="map" tabindex="0" aria-label="Map of India's railways with every passenger train moving. Tap a station to stop it."></canvas>
+  <div class="say" id="say" aria-live="polite">
+    <h1 id="head">Stop a station.</h1>
+    <p id="sub">Tap Howrah. Or any other.</p>
+    <ul id="facts" hidden>
+      <li><b id="f-km">0</b><span>km away</span></li>
+      <li><b id="f-gen">0</b><span>handovers</span></li>
+      <li><b id="f-min">0</b><span>train hours lost</span></li>
+    </ul>
+    <div id="key" class="key" hidden><span><i style="background:#ef7078"></i>3 min late</span><span><i style="background:#d81f2a"></i>15</span><span><i style="background:#6d0b2c"></i>an hour</span></div>
+  </div>
+  <aside id="chain" hidden></aside>
+  <div class="dock" id="dock">
+    <div class="tools">
+      <div id="stops"></div>
+      <div class="find"><input id="find" type="text" placeholder="Find a station" autocomplete="off" aria-label="Find a station"><div id="found" hidden></div></div>
+      <button id="fog" data-touch>Drop fog</button>
+      <button id="clear" data-touch hidden>Clear</button>
+    </div>
+    <div class="time">
+      <button id="go" data-touch aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 4h4v16H7zM14 4h4v16h-4z"/></svg></button>
+      <canvas id="line" tabindex="0" role="slider" aria-label="Time of day" aria-valuemin="0" aria-valuemax="100"></canvas>
+      <button id="speed" data-touch aria-label="Speed">1×</button>
+    </div>
+  </div>
+  <div id="guess" hidden>
+    <div id="tries"></div>
+    <button id="reveal" data-touch hidden>Show every answer</button>
+  </div>
+  <div id="load"><i></i></div>
+</main>
+
+<main id="lessons" class="page" hidden></main>
+
+<main id="days" class="page" hidden>
+  <header><h2>Four real days</h2><p>The model saw each train's last report up to the chosen hour. Then it was on its own.</p></header>
+  <div class="pick" id="pick"></div>
+  <div class="pair">
+    <figure><canvas id="real" data-busy></canvas><figcaption>What happened</figcaption></figure>
+    <figure><canvas id="model" data-busy></canvas><figcaption>What the model said at <select id="known" aria-label="Forecast made at"><option value="360">06:00</option><option value="600">10:00</option><option value="840">14:00</option></select></figcaption></figure>
+  </div>
+  <div class="time"><button id="dgo" data-touch aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 4h4v16H7zM14 4h4v16h-4z"/></svg></button><canvas id="dline" tabindex="0" role="slider" aria-label="Time of day"></canvas></div>
+  <p class="key"><span><i style="background:#ef7078"></i>15 min late</span><span><i style="background:#d81f2a"></i>an hour</span><span><i style="background:#6d0b2c"></i>three hours</span><span><i class="ln"></i>the model</span></p>
+  <section class="score">
+    <h3>How far off, on average</h3>
+    <div id="bars"></div>
+  </section>
+  <section class="score">
+    <h3>Twenty days in December it had never seen</h3>
+    <canvas id="twenty" aria-label="Average error for each of 20 days: the model beat both simple guesses every day"></canvas>
+    <p id="twentysay"></p>
+  </section>
+</main>
+
+<footer hidden>
+  <now-you-know>
+    <p>A delay is caught, like a cold. One train gives it to the next.</p>
+    <p>Below a certain cushion, small delays never die. Above it, they always do.</p>
+    <p>On a single track, two well-placed second tracks can work as well as five.</p>
+  </now-you-know>
+  <div class="fold">
+    <details><summary>How it works</summary>
+      <p>17,717 train runs follow their real timetable, from Wednesday 05:00 to Thursday midnight. A train loses time only when something is in its way: a stopped station, a train ahead, a train coming the other way on a single track, coaches that have not arrived, a full platform, or a faster train with right of way.</p>
+      <p>Which stretches are single track, how close trains can follow, and which train's coaches become the next train were worked out from seven weeks of recorded running, then frozen on 30 November 2026.</p>
+      <p>A day with nothing stopped ends exactly on time. So every red minute on the map comes from what you did.</p></details>
+    <details><summary>What it can't do</summary>
+      <p>Goods trains are missing from the open data, and they share the same tracks. Real controllers also cancel, divert and reorder trains; this one never does. So a big stop shows the pressure, not a prediction.</p>
+      <p>Track and coach links are worked out from running records, not taken from official drawings. Some will be wrong. 78 minor stations sit at an estimated point on the map.</p>
+      <p>In the test on real days, most of the gain over simple guesses came from knowing how quickly late trains recover. Trains getting in each other's way added about 3%.</p>
+      <p>The model does not know that fog is coming.</p></details>
+    <details><summary>Where it comes from</summary>
+      <p>Running records and timetable: <a href="https://huggingface.co/datasets/pjay-in/indian-railways-delays">indian-railways-delays</a> by pjay-in (CC BY 4.0). Stations: <a href="https://github.com/datameet/railways">DataMeet</a> and Wikidata (CC0). Outline of India: <a href="https://github.com/datameet/maps">DataMeet maps</a> (CC BY 4.0). Letters: Anek by Ek Type (OFL).</p>
+      <p>Tipping point: <a href="https://arxiv.org/abs/2309.15070">Moran and others, Timeliness criticality in complex systems</a>. Spreading on real railways: <a href="https://link.springer.com/article/10.1140/epjds/s13688-018-0160-x">Monechi and others, 2018</a>.</p>
+      <p>Code: <a href="https://github.com/amogh-code/rail-pulse">github.com/amogh-code/rail-pulse</a></p></details>
+  </div>
+</footer>
+<noscript>Rail pulse needs JavaScript to run its trains.</noscript>
+</body>
+</html>

@@ -1,0 +1,5 @@
+import { india as world } from '../tests/data.mjs'; import { Sim } from '../js/engine.js'; import fs from 'node:fs';
+const W = world(), [k, n] = process.argv.slice(2).map(Number), km = (a, b) => 12742 * Math.asin(Math.sqrt(Math.sin((a.lat - b.lat) * Math.PI / 360) ** 2 + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin((a.lon - b.lon) * Math.PI / 360) ** 2));
+const ids = JSON.parse(fs.readFileSync(new URL('../data/pressure.json', import.meta.url))).map(x => x[0]), runs = W.day(2, 300, 2880), out = [];
+for (let q = k; q < ids.length; q += n) { const s = new Sim(W, runs).run([{ kind: 'station', id: ids[q], from: 480, to: 600 }], null, 3120); let c = 0, m = 0, far = 0, g = 0; for (let i = 0; i < s.n; i++) if (!isNaN(s.inf.t[i])) { c++; m += Math.max(0, s.finalLate(i)); g = Math.max(g, s.inf.gen[i]); for (let j = s.inf.node[i]; j < s.len(i); j++) if (s.A[s.roff[i] + j] - s.schedA(i, j) >= 3) far = Math.max(far, km(W.stations[ids[q]], W.stations[W.node[s.base[i] + j]])); } out.push([ids[q], c, Math.round(m), Math.round(far), g]); }
+fs.writeFileSync(`/tmp/pr${k}.json`, JSON.stringify(out));
