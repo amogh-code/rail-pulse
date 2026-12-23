@@ -8,7 +8,7 @@ const T0 = 300, T1 = 2760, STOP_AT = 480, FOG = { kind: 'fog', lon: 80, lat: 27.
 const phone = () => innerWidth <= 760;
 let W, map, strip, plan, sim = null, t = 395, playing = true, speed = 1, events = [], busy = 0, picked = null, chain = null, mode = 'play', cam = null, active = true, shown = {}, fresh = true, tries = [], truth = null, cache = new Map(), hwh, ended = false;
 
-const pads = () => (phone() ? [events.length ? 270 : 170, 6, 200, 6] : [70, 60, 118, Math.min(420, innerWidth * 0.27)]);
+const pads = () => (phone() ? [events.length ? 270 : 170, 6, 200, 6] : [70, mode === 'hunt' ? 296 : 60, 118, Math.min(420, innerWidth * (mode === 'hunt' ? 0.25 : 0.27))]);
 
 export async function start() {
   W = await loading; plan = layout(W, W.day(2, T0, 2880));
@@ -86,7 +86,7 @@ function tools() {
     $('stops').append(d);
   });
 }
-async function clear() { events = []; ++busy; fresh = true; tools(); map.marks = mode === 'play' ? [board(hwh)] : []; cam = null; map.home(); use(await get([])); t = 395; go(true); }
+async function clear() { events = []; ++busy; fresh = true; tools(); map.marks = mode === 'play' ? [board(hwh)] : []; cam = null; map.pad = pads(); map.resize(); map.home(); use(await get([])); t = 395; go(true); }
 
 function buttons() {
   $('go').onclick = () => { if (!playing && t >= T1 - 1) t = STOP_AT - 12; go(!playing); };
@@ -176,7 +176,7 @@ function peak() { const v = sim.curve.reduce((a, b) => Math.max(a, b), 0); let b
 // ---------- the hunt ----------
 export async function show(m) {
   active = m === 'play' || m === 'hunt'; if (!active || !map) return; if (m === mode && mode !== 'hunt') { paint(); return; }
-  if (m === 'hunt') { mode = m; tries = []; truth ||= await json('../data/pressure.json'); $('guess').hidden = false; $('reveal').hidden = true; $('reveal').textContent = 'Show every answer'; cam = null; say('Find India’s weakest point.', 'Two hours, five tries. Which station hurts the most trains?'); events = []; map.marks = []; map.home(); tools(); board5(); use(await get([])); t = 395; go(true); }
+  if (m === 'hunt') { mode = m; tries = []; truth ||= await json('../data/pressure.json'); $('guess').hidden = false; $('reveal').hidden = true; $('reveal').textContent = 'Show every answer'; cam = null; say('Find India’s weakest point.', 'Two hours, five tries. Which station hurts the most trains?'); events = []; map.marks = []; map.pad = pads(); map.resize(); map.home(); tools(); board5(); use(await get([])); t = 395; go(true); }
   else if (mode !== 'play') { mode = 'play'; $('guess').hidden = true; clear(); }
 }
 function say(a, b) { $('say').className = 'say ask'; $('facts').hidden = $('key').hidden = true; $('head').textContent = a; $('sub').textContent = b; shown = {}; }
